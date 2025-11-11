@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Calculator</title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            text-align:center;
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            color: white;
+            margin: 0;
+            padding-top: 60px;
+        }
+
+        .container{
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            width: 320px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 12px rgba(0,0,0,0.3);
+        }
+
+        input{
+            padding:10px;
+            width: 90%;
+            margin: 8px 0;
+            border:none;
+            border-radius:6px;
+            outline:none;
+        }
+
+        button{
+            padding:10px 15px;
+            margin:5px;
+            border:none;
+            border-radius:6px;
+            font-weight:bold;
+            cursor:pointer;
+            transition: 0.3s;
+        }
+
+        button:hover{
+            transform: scale(1.05);
+            opacity: 0.9;
+        }
+
+        .add{background:#00e676;}
+        .sub{background:#ff5252;}
+        .mul{background:#40c4ff;}
+        .div{background:#ffd54f;}
+        
+        h3#result{
+            margin-top:15px;
+            font-size:20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Simple Calculator</h2>
+    <input type="number" id="num1" placeholder="Enter number 1"><br>
+    <input type="number" id="num2" placeholder="Enter number 2"><br>
+
+    <button class="add" onclick="add()">Add</button>
+    <button class="sub" onclick="sub()">Sub</button>
+    <button class="mul" onclick="mul()">Multiply</button>
+    <button class="div" onclick="div()">Divide</button>
+
+    <h3 id="result"></h3>
+</div>
+
+<script>
+    function add(){
+        let a = Number(document.getElementById("num1").value);
+        let b = Number(document.getElementById("num2").value);
+        document.getElementById("result").innerText = "Result: " + (a+b);
+    }
+    function sub(){
+        let a = Number(document.getElementById("num1").value);
+        let b = Number(document.getElementById("num2").value);
+        document.getElementById("result").innerText = "Result: " + (a-b);
+    }
+    function mul(){
+        let a = Number(document.getElementById("num1").value);
+        let b = Number(document.getElementById("num2").value);
+        document.getElementById("result").innerText = "Result: " + (a*b);
+    }
+    function div(){
+        let a = Number(document.getElementById("num1").value);
+        let b = Number(document.getElementById("num2").value);
+        if(b==0){
+            document.getElementById("result").innerText = "Can't divide by zero!";
+            return;
+        }
+        document.getElementById("result").innerText = "Result: " + (a/b);
+    }
+</script>
+
+</body>
+</html>
