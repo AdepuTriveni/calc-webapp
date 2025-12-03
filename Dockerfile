@@ -1,3 +1,2 @@
-FROM tomcat:9-jdk11
-
-COPY target/*.war /usr/local/tomcat/webapps/
+FROM nginx:alpine
+COPY . /usr/share/nginx/html
